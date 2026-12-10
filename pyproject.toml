@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fruit-format"
+version = "1.0.0"
+description = "Format de fichier .fruit : bibliothèque, éditeur graphique et ligne de commande"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+bocal = ["cryptography>=41"]
+
+[project.scripts]
+fruit = "fruit_cli.main:main"
+fruit-editor = "fruit_editor.app:main"
+
+[tool.setuptools.packages.find]
+include = ["fruit*", "fruit_editor*", "fruit_cli*"]
